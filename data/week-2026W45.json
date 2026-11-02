@@ -1,0 +1,501 @@
+{
+  "week": "2026W45",
+  "generatedAt": "2026-11-02",
+  "theme": "记忆、验证与显存墙：Agent 时代的三个硬约束",
+  "source": "arXiv API（元数据实时抓取，笔记由 AI 基于原文摘要撰写）",
+  "readOrder": "建议顺序：先 1/5/9 三篇经典建立「预训练—缩放—轻量适配」的骨架，再看 4/8 两篇算力（显存墙与近存计算），最后读 2/6/10 的 Agent 记忆与验证；3/7 两篇金融评测可随时插入。",
+  "papers": [
+    {
+      "arxiv": "1810.04805v2",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "link": "https://arxiv.org/abs/1810.04805",
+      "pdf": "https://arxiv.org/pdf/1810.04805",
+      "published": "2018-10-11",
+      "authors": [
+        "Jacob Devlin",
+        "Ming-Wei Chang",
+        "Kenton Lee",
+        "Kristina Toutanova"
+      ],
+      "abstract": "We introduce a new language representation model called BERT, which stands for Bidirectional Encoder Representations from Transformers. Unlike recent language representation models, BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers. As a result, the pre-trained BERT model can be fine-tuned with just one additional output layer to create state-of-the-art models for a wide range of tasks, such as question answering and language inference, without substantial task-specific architecture modifications. BERT is conceptually simple and empirically powerful. It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute improvement), SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement).",
+      "no": 1,
+      "category": "经典必读",
+      "difficulty": "★★",
+      "authors_short": "Jacob Devlin; Ming-Wei Chang; Kenton Lee et al.",
+      "tldr": "BERT：把 Transformer 编码器做成「双向预训练 + 加一层任务头微调」的通用语言表示，一口气在 11 项 NLP 任务上刷新纪录。",
+      "why_read": "它是「预训练—微调」范式的定海神针，也是你理解 embedding、语义检索、文本分类这些金融 NLP 基础设施的起点。",
+      "note_problem": "此前的语言模型多是单向（从左到右）预训练，只能看到上文；而且每上一个下游任务都要改架构、从头训一套参数。",
+      "note_method": "提出两个自监督预训练目标：Masked LM（随机遮住部分 token，让模型同时用左右两侧上下文去猜）与 Next Sentence Prediction（判断两句是否连续），在无标注文本上做深度双向预训练；下游任务只需加一个输出层做微调，不必大改架构。",
+      "note_results": "在 11 项 NLP 任务上取得新的最优结果：GLUE 80.5%（绝对提升 7.7 个点）、MultiNLI 86.7%（+4.6）、SQuAD v1.1 测试 F1 93.2（+1.5）、SQuAD v2.0 测试 F1 83.1（+5.1）。",
+      "note_importance": "把 NLP 从「一任务一模型」推到「一个底座 + 轻量微调」，是今天所有 encoder 类模型（检索、embedding、分类）的共同祖先。",
+      "note_for_me": "做研报摘要分类、公告情感打分这类任务，BERT 式微调至今仍是最便宜的 baseline；它也是你理解「检索增强」里 embedding 模型从哪来的第一课。",
+      "terms": [
+        {
+          "en": "Masked Language Model",
+          "zh": "掩码语言模型",
+          "explain": "随机遮住一部分 token，让模型用左右两侧上下文一起预测被遮的词"
+        },
+        {
+          "en": "Fine-tuning",
+          "zh": "微调",
+          "explain": "在预训练权重上只用少量标注数据继续训练，适配具体任务"
+        },
+        {
+          "en": "Next Sentence Prediction",
+          "zh": "下一句预测",
+          "explain": "二分类任务，判断句子 B 是否为句子 A 的真实后续"
+        }
+      ],
+      "plan_30": "读 §1 引言 + §3.1 两个预训练任务，看懂 [CLS]/[SEP] 两个特殊 token 的分工即可。",
+      "plan_2h": "§3 全读，想清楚「为什么不能把 token 全遮住」「为什么不能直接用双向语言模型」，再看 §4 的 GLUE 结果表。"
+    },
+    {
+      "arxiv": "2610.40350v1",
+      "title": "Don't Lose the Thread: Empowering Long-Horizon LLM Agents with Cognitive Resource Self-Allocation",
+      "link": "https://arxiv.org/abs/2610.40350",
+      "pdf": "https://arxiv.org/pdf/2610.40350",
+      "published": "2026-10-29",
+      "authors": [
+        "Zheng Zhu",
+        "Xiaozhuan Liang",
+        "Xi Chen",
+        "Bei Yu",
+        "Jiaya Jia"
+      ],
+      "abstract": "Agents powered by large language models (LLMs) have demonstrated remarkable progress in solving complex reasoning tasks. However, LLM agents often falter on long-horizon tasks due to cognitive overload, as their working memory becomes cluttered with expanding and irrelevant information, which dilutes their attention and hinders effective planning and reasoning. To mitigate this challenge, we introduce Cognitive Resource Self-Allocation (CORAL), a novel reasoning paradigm that empowers agents to proactively optimize their context. Implemented as an agent-callable working memory management toolset, CORAL allows an agent to checkpoint its task progress and verified facts, and adaptively initiate a new problem-solving episode by resetting cluttered context while preserving only the checkpointed information, enabling it to resume reasoning from a clean state. We further enhance the agent's checkpointing capabilities using a Multi-episode Agentic Reinforced Policy Optimization algorithm. On the GAIA benchmark, CORAL with an 8B model achieves 42.8% average accuracy, with particularly strong gains on the most challenging long-horizon tasks (Level 2 and Level 3). Crucially, these gains come at a substantially lower inference cost: CORAL consumes 6-7$\\times$ fewer input tokens than a ReAct agent. It also generalizes to multi-hop Knowledge QA benchmarks and to the considerably harder BrowseComp, where it improves a strong proprietary agent by 8.0 points.",
+      "no": 2,
+      "category": "Agent 前沿",
+      "difficulty": "★★★",
+      "authors_short": "Zheng Zhu; Xiaozhuan Liang; Xi Chen et al.",
+      "tldr": "长程任务里 Agent 的「工作记忆」会被无关信息塞满；CORAL 给它一套可自行调用的记忆管理工具：把已验证的进度存成检查点，然后清空上下文、从干净状态继续推理。",
+      "why_read": "这是「上下文工程」的一份具体工程答案：不换模型，只靠主动的上下文重置 + 结构化存盘，8B 模型在 GAIA 上做到 42.8%，输入 token 还省 6-7 倍。",
+      "note_problem": "长程任务中上下文不断膨胀，无关信息稀释注意力，造成「认知过载」，规划与推理能力随之退化。",
+      "note_method": "提出 Cognitive Resource Self-Allocation（CORAL）：把工作记忆管理做成 agent 可调用的工具集，agent 自行判断何时把任务进度与已核实事实写成检查点，并重置上下文开启新 episode，只保留检查点信息；再用 Multi-episode Agentic Reinforced Policy Optimization 训练这套存盘能力。",
+      "note_results": "GAIA 上 8B 模型平均准确率 42.8%，Level 2/3 这类长程难题提升最明显；输入 token 消耗比 ReAct agent 少 6-7 倍；可泛化到多跳知识问答与更难的 BrowseComp，把一个强闭源 agent 提升 8.0 分。",
+      "note_importance": "给「上下文窗口不够用」提供了另一种解法：与其无限扩窗口或堆检索，不如让 agent 学会「存盘—清空—续跑」。",
+      "note_for_me": "你做多阶段投研 agent 可以直接照搬：每阶段结束把「已核实数据点 + 来源」写进检查点文件再开新会话，既省 token，又天然留下审计链。",
+      "terms": [
+        {
+          "en": "Working Memory",
+          "zh": "工作记忆",
+          "explain": "当前上下文里可即时访问的信息，容量受窗口限制且会被噪声挤占"
+        },
+        {
+          "en": "Context Reset",
+          "zh": "上下文重置",
+          "explain": "主动丢弃当前上下文，从压缩后的检查点重新开始一轮推理"
+        },
+        {
+          "en": "Checkpoint",
+          "zh": "检查点",
+          "explain": "把已验证的进度与事实结构化落盘，供后续 episode 续跑"
+        }
+      ],
+      "plan_30": "读摘要 + 方法图的 episode 流程（检查点 → 重置 → 续跑），重点看它省 token 的机制。",
+      "plan_2h": "读 §3 工具设计与 §4 的 GAIA 分层结果，注意 Level 2/3 的提升幅度，顺手想清楚检查点里该存哪些字段。"
+    },
+    {
+      "arxiv": "2610.38342v1",
+      "title": "Investor's Last Exam: Can AI Agents Do Equity Investment Without Seeing the Future?",
+      "link": "https://arxiv.org/abs/2610.38342",
+      "pdf": "https://arxiv.org/pdf/2610.38342",
+      "published": "2026-10-28",
+      "authors": [
+        "Huangfei Jiang",
+        "Anning Hu",
+        "Kai Sheng",
+        "Yuchen Cai",
+        "Rui Ge",
+        "Xiangyu Kong",
+        "Jianghao Lin",
+        "Shuzi Chen",
+        "Jiyi Weng",
+        "Junchi Yan"
+      ],
+      "abstract": "Financial agents must form forecasts and investment judgments from decision-time evidence, with predictions evaluated against subsequent outcomes. Existing benchmarks assess financial knowledge, research workflows, or forecasting, but evaluating the full research process requires a strictly frozen information set and professional evaluation criteria. We introduce Investor's Last Exam (ILE), an equity-research benchmark led by experienced buy-side investors and fund managers. Its three components are a versioned financial database spanning 3.43 million document versions and nine source categories, supplemented by structured market data, with validated timestamps governing retrieval and computation; a task taxonomy organized around professional analyst deliverables; and an expert-led framework linking scoring criteria to sources, calculations, and assumptions through financial dependency graphs. Evaluation spans 86 assignments and jointly assesses research quality, forecast accuracy, and simulated investment performance. GPT-6 Astra and Claude Opus 5.5 lead overall at 68.1 and 66.9 out of 100, yet even Astra scores only 52.5 on Forecast & Model. Our results show that even state-of-the-art models fail to translate overall research capability into predictive performance. ILE shifts the evaluation unit from isolated capabilities to the evidence--assumption--judgment chain, allowing researchers to locate where analytical advantages fail to translate into forecasts and investment judgments, and providing a traceable, diagnostic foundation for training and evaluating financial agents.",
+      "no": 3,
+      "category": "AI+金融",
+      "difficulty": "★★★",
+      "authors_short": "Huangfei Jiang; Anning Hu; Kai Sheng et al.",
+      "tldr": "Investor's Last Exam：由买方基金经理参与设计的股票研究基准，用 343 万份带时间戳的历史文档版本冻结信息集，把「研究质量—预测准确度—模拟投资收益」三段一起打分。",
+      "why_read": "它戳破了「AI 会做投研」的幻觉：总分最高的模型 68.1 分，但 Forecast & Model 分项只有 52.5——研究能力并没有转化成预测能力。",
+      "note_problem": "现有金融基准只考知识、工作流或单点预测，无法在「严格冻结的信息集」下评估完整研究流程，也难以追溯结论究竟依赖了哪条证据。",
+      "note_method": "三件套：(1) 版本化金融数据库——343 万份文档版本、9 类信源，外加结构化行情数据，由经过校验的时间戳决定哪些内容可检索、可计算；(2) 按专业分析师交付物组织的任务分类；(3) 专家主导的评分框架，用金融依赖图把评分标准绑定到具体来源、计算与假设。",
+      "note_results": "共 86 项作业；GPT-6 Astra 68.1 分、Claude Opus 5.5 66.9 分领先，但 Astra 在 Forecast & Model 上只有 52.5。结论是：即使是最强模型，也无法把整体研究能力转化为预测表现。",
+      "note_importance": "把评测单位从「孤立能力」换成「证据—假设—判断」链条，能定位分析优势究竟在哪一环没落地。",
+      "note_for_me": "这几乎是你 DCF 流程的评测版：证据 → 假设 → 预测。以后给模型打分别只看它会不会写研报，要看它把假设变成数字那一步准不准。",
+      "terms": [
+        {
+          "en": "Point-in-time Data",
+          "zh": "时点数据",
+          "explain": "按当时可获得的信息快照取数，防止用到未来信息"
+        },
+        {
+          "en": "Forecast & Model",
+          "zh": "预测与建模",
+          "explain": "ILE 的分项，专测假设到财务预测的转化能力"
+        },
+        {
+          "en": "Dependency Graph",
+          "zh": "依赖图",
+          "explain": "把结论追溯到其依赖的证据、计算与假设的关系图"
+        }
+      ],
+      "plan_30": "读摘要 + 三大组件示意图，记住 68.1 与 52.5 这个落差。",
+      "plan_2h": "读任务分类与评分框架部分，对照自己的工作流，把「证据—假设—判断」三段映射到估值模型的三张表。"
+    },
+    {
+      "arxiv": "2610.39216v1",
+      "title": "PDScope: Breaking the Prefill-Decode Seesaw for Memory-Bound MoE Inference",
+      "link": "https://arxiv.org/abs/2610.39216",
+      "pdf": "https://arxiv.org/pdf/2610.39216",
+      "published": "2026-10-29",
+      "authors": [
+        "Enda Yu",
+        "Dezun Dong",
+        "Zhaoning Zhang",
+        "Xiaojian Yang",
+        "Weiling Yang",
+        "Shaonan Ma",
+        "Dongsheng Li",
+        "Yongwei Wu",
+        "Xiangke Liao"
+      ],
+      "abstract": "Local deployment of MoE-based LLMs on CPU-GPU nodes is attractive for cost and privacy reasons, yet limited GPU memory forces most experts into CPU memory. Prefill is then compute-bound and benefits from aggressive GPU loading, while decode is I/O-bound and requires conservative PCIe transfers. These demands cannot be amortized under low batching---typical of local assistants and document tools---forcing phase-agnostic schedulers into a seesaw: favoring prefill's aggressive loading injects unmaskable I/O that stalls decode, while favoring decode's conservative transfers starves prefill's GPU of work. We observe that expert routing is predictable in phase-specific ways, allowing us to decouple the two phases and optimize prediction, scheduling, and execution independently for each phase. PDScope predicts expert activations to guide placement and prefetching, adapts these policies to each phase's bottleneck via cross-layer cost modeling, and compiles decisions into overhead-free pipelines using a static computation graph, cache prefetching, and zero-copy asynchronous I/O. On mainstream MoE models, PDScope achieves 2.5-10.3x higher prefill throughput and 2.1-6.1x higher decode throughput than existing systems, showing that phase-aware co-design unlocks efficient MoE inference under memory constraints and extends naturally to multi-batch settings.",
+      "no": 4,
+      "category": "AI 芯片算力",
+      "difficulty": "★★★★",
+      "authors_short": "Enda Yu; Dezun Dong; Zhaoning Zhang et al.",
+      "tldr": "本地跑 MoE 大模型时显存装不下全部专家：prefill 想猛加载、decode 怕 I/O，二者互相拖累；PDScope 用「按阶段预测专家路由 + 分别调度」把两端吞吐同时拉起来。",
+      "why_read": "这是「显存墙」最具体的一张解剖图：同一张 GPU 上两种负载的瓶颈完全不同，一刀切的调度必然两败俱伤。",
+      "note_problem": "在 CPU-GPU 节点上本地部署 MoE 时，大部分专家被挤到 CPU 内存：prefill 是算力瓶颈、希望激进加载，decode 是 I/O 瓶颈、需要保守传输；本地助手这类低 batch 场景无法摊薄两种需求，阶段无关的调度器于是陷入「跷跷板」。",
+      "note_method": "观察到专家路由在阶段上有可预测的规律，把两个阶段解耦：预测专家激活以指导放置与预取，用跨层代价模型为每个阶段的瓶颈选择策略，再用静态计算图、缓存预取、零拷贝异步 I/O 编译成无额外开销的流水线。",
+      "note_results": "在主流 MoE 模型上，prefill 吞吐比现有系统高 2.5-10.3 倍，decode 吞吐高 2.1-6.1 倍；该结论在多 batch 场景下同样成立。",
+      "note_importance": "说明 MoE 的「稀疏」只在算力上省钱，在内存与 I/O 上反而更贵；系统层协同设计能拿回数量级收益。",
+      "note_for_me": "听到 AI 芯片公司讲「MoE 降低算力需求」时要反问显存与互联：这类工作说明瓶颈已经转移到 HBM 容量与 PCIe/CXL 带宽上。",
+      "terms": [
+        {
+          "en": "Mixture-of-Experts",
+          "zh": "专家混合",
+          "explain": "每层有多个专家网络，每个 token 只激活其中少数几个"
+        },
+        {
+          "en": "Prefill / Decode",
+          "zh": "预填充与解码",
+          "explain": "推理的两个阶段：整段提示并行计算 vs 逐 token 生成"
+        },
+        {
+          "en": "Expert Routing",
+          "zh": "专家路由",
+          "explain": "决定每个 token 由哪些专家处理的分配过程"
+        }
+      ],
+      "plan_30": "读摘要 + 系统架构图，抓住「prefill 算力受限、decode I/O 受限」这一句。",
+      "plan_2h": "读 §3 的跨层代价模型与调度策略，重点理解为什么低 batch 下两个阶段无法互相摊薄。"
+    },
+    {
+      "arxiv": "2005.14165v4",
+      "title": "Language Models are Few-Shot Learners",
+      "link": "https://arxiv.org/abs/2005.14165",
+      "pdf": "https://arxiv.org/pdf/2005.14165",
+      "published": "2020-05-28",
+      "authors": [
+        "Tom B. Brown",
+        "Benjamin Mann",
+        "Nick Ryder",
+        "Melanie Subbiah",
+        "Jared Kaplan",
+        "Prafulla Dhariwal",
+        "Arvind Neelakantan",
+        "Pranav Shyam",
+        "Girish Sastry",
+        "Amanda Askell",
+        "Sandhini Agarwal",
+        "Ariel Herbert-Voss",
+        "Gretchen Krueger",
+        "Tom Henighan",
+        "Rewon Child",
+        "Aditya Ramesh",
+        "Daniel M. Ziegler",
+        "Jeffrey Wu",
+        "Clemens Winter",
+        "Christopher Hesse",
+        "Mark Chen",
+        "Eric Sigler",
+        "Mateusz Litwin",
+        "Scott Gray",
+        "Benjamin Chess",
+        "Jack Clark",
+        "Christopher Berner",
+        "Sam McCandlish",
+        "Alec Radford",
+        "Ilya Sutskever",
+        "Dario Amodei"
+      ],
+      "abstract": "Recent work has demonstrated substantial gains on many NLP tasks and benchmarks by pre-training on a large corpus of text followed by fine-tuning on a specific task. While typically task-agnostic in architecture, this method still requires task-specific fine-tuning datasets of thousands or tens of thousands of examples. By contrast, humans can generally perform a new language task from only a few examples or from simple instructions - something which current NLP systems still largely struggle to do. Here we show that scaling up language models greatly improves task-agnostic, few-shot performance, sometimes even reaching competitiveness with prior state-of-the-art fine-tuning approaches. Specifically, we train GPT-3, an autoregressive language model with 175 billion parameters, 10x more than any previous non-sparse language model, and test its performance in the few-shot setting. For all tasks, GPT-3 is applied without any gradient updates or fine-tuning, with tasks and few-shot demonstrations specified purely via text interaction with the model. GPT-3 achieves strong performance on many NLP datasets, including translation, question-answering, and cloze tasks, as well as several tasks that require on-the-fly reasoning or domain adaptation, such as unscrambling words, using a novel word in a sentence, or performing 3-digit arithmetic. At the same time, we also identify some datasets where GPT-3's few-shot learning still struggles, as well as some datasets where GPT-3 faces methodological issues related to training on large web corpora. Finally, we find that GPT-3 can generate samples of news articles which human evaluators have difficulty distinguishing from articles written by humans. We discuss broader societal impacts of this finding and of GPT-3 in general.",
+      "no": 5,
+      "category": "经典必读",
+      "difficulty": "★★",
+      "authors_short": "Tom B. Brown; Benjamin Mann; Nick Ryder et al.",
+      "tldr": "GPT-3：1750 亿参数、不做任何梯度更新，只靠提示里给几个例子，就能在翻译、问答、算术等任务上接近微调时代的 SOTA。",
+      "why_read": "它把「缩放」从工程直觉变成了范式：参数上一个量级之后，任务适配从「改权重」变成「改提示」，这是今天所有 API 调用的经济基础。",
+      "note_problem": "预训练 + 微调虽然通用，但每个任务仍需几千到几万条标注样本；而人类往往靠几个例子甚至一句指令就能上手新任务。",
+      "note_method": "训练 175B 参数的自回归语言模型（比此前最大的非稀疏模型大 10 倍），在 few-shot 设置下评测：任务与示例只通过文本交互给出，全程不做梯度更新或微调。",
+      "note_results": "在翻译、问答、完形填空，以及单词重组、生造词造句、三位数算术等需要即时推理或领域适应的任务上表现强劲；同时明确指出仍有若干数据集表现不佳，且大网络语料带来方法学问题；生成的新闻样本人类评测者难以与真人写作区分。",
+      "note_importance": "确立了「预训练 + 上下文学习」的主线，把模型能力与任务适配解耦，直接催生了后来的 API 经济与提示工程。",
+      "note_for_me": "你做金融文本任务时「要不要微调」的成本结构就是这篇定下的：先 few-shot 试，不行再上 LoRA，最后才考虑全量微调。",
+      "terms": [
+        {
+          "en": "In-context Learning",
+          "zh": "上下文学习",
+          "explain": "不更新任何参数，只在提示里给示例，让模型当场学会任务"
+        },
+        {
+          "en": "Few-shot",
+          "zh": "少样本",
+          "explain": "提示中给少量（通常几个到几十个）示例后直接推理"
+        },
+        {
+          "en": "Autoregressive",
+          "zh": "自回归",
+          "explain": "逐个预测下一个 token，把已生成的输出作为下一步输入"
+        }
+      ],
+      "plan_30": "读 §1 + 图 1.1/1.2（few-shot 表现随模型规模的变化曲线），附录可跳过。",
+      "plan_2h": "读 §2 的模型与数据说明、§3 各任务结果，重点看「规模带来的能力突变」以及它自己承认的失败案例。"
+    },
+    {
+      "arxiv": "2610.39790v1",
+      "title": "Long-Term Agent Memory through Complementary Curation and Consolidation",
+      "link": "https://arxiv.org/abs/2610.39790",
+      "pdf": "https://arxiv.org/pdf/2610.39790",
+      "published": "2026-10-29",
+      "authors": [
+        "Abhishek Gupta",
+        "Dongge Han",
+        "Daniel Madrigal Diaz",
+        "Wei-Ning Chen",
+        "Mayukh Das",
+        "Victor Rühle",
+        "Saravan Rajmohan"
+      ],
+      "abstract": "Long-horizon dialogue agents require effective memory systems to recall facts, events, and relationships from interaction histories. In this work, we propose a hybrid-memory architecture comprising episodic memories and structured relational memories and a consolidation mechanism which preserves efficiency. We conduct an empirical study across two benchmarks: LoCoMo and LongMemEval-S. Our experiments demonstrate that the two memory types are consistently complementary, combining both outperform state-of-the-art memory frameworks and achieves 90.2% accuracy on LoCoMo and 85.5% on LongMemEval-S.",
+      "no": 6,
+      "category": "Agent 前沿",
+      "difficulty": "★★",
+      "authors_short": "Abhishek Gupta; Dongge Han; Daniel Madrigal Diaz et al.",
+      "tldr": "长期记忆不能只做一种：情景记忆（发生过什么）+ 结构化关系记忆（谁和谁什么关系）互补，再加一层整合机制控成本，LoCoMo 90.2%、LongMemEval-S 85.5%。",
+      "why_read": "这是「记忆系统该怎么分层」的实证答案，比你凭感觉拼「向量库 + RAG」靠谱得多。",
+      "note_problem": "长程对话 agent 需要回忆事实、事件与关系，单一记忆形式很难同时覆盖「情节细节」与「关系结构」，而全量保留又扛不住效率要求。",
+      "note_method": "提出混合记忆架构：episodic memories（情景记忆）与 structured relational memories（结构化关系记忆）并存，并配一个 consolidation（整合）机制来维持效率。",
+      "note_results": "在 LoCoMo 与 LongMemEval-S 两个基准上，两类记忆稳定互补，合用后超过现有最优记忆框架，分别达到 90.2% 与 85.5% 的准确率。",
+      "note_importance": "给记忆系统划出「情景 vs 关系」的正交切分，并证明整合（consolidation）是效率的关键旋钮。",
+      "note_for_me": "你的投研知识库同理：纪要与事件放情景记忆，公司—产业链—客户关系放图谱；每周做一次整合，别让原始流水无限膨胀。",
+      "terms": [
+        {
+          "en": "Episodic Memory",
+          "zh": "情景记忆",
+          "explain": "按时间记录具体发生过的事件与对话片段"
+        },
+        {
+          "en": "Consolidation",
+          "zh": "记忆整合",
+          "explain": "定期把零散记忆压缩、去重、抽象成更稳定的结构"
+        },
+        {
+          "en": "LongMemEval",
+          "zh": "长期记忆评测基准",
+          "explain": "测 agent 跨多轮会话回忆与更新信息的能力"
+        }
+      ],
+      "plan_30": "读摘要 + 架构图，弄清两类记忆各存什么、整合在什么时机触发。",
+      "plan_2h": "读实验部分的两组基准结果与消融，重点看整合机制对延迟与成本的影响。"
+    },
+    {
+      "arxiv": "2610.34887v1",
+      "title": "NumTrace: Auditing the Number Provenance of Financial Analyst Agents",
+      "link": "https://arxiv.org/abs/2610.34887",
+      "pdf": "https://arxiv.org/pdf/2610.34887",
+      "published": "2026-10-26",
+      "authors": [
+        "Tianlei Zhu",
+        "Matt White",
+        "Xue Liu",
+        "Xiao-Yang Liu"
+      ],
+      "abstract": "A numerical claim generated by a financial analyst agent can match a number in a company filing but refer to the wrong entity, concept, period, unit or scope. A check based on reference answers can mark such an answer as wrong but does not explain why it fails. In this paper, we present NumTrace, a new benchmark that audits the provenance of each numerical claim made by financial analyst agents: its source and financial semantics. NumTrace currently has 540 questions over 2,163 SEC EDGAR documents. To the best of our knowledge, it is the first numerical benchmark about who holds a company's shares (Form 13F) and what its executives are owed (Item 402(i)). On a frozen snapshot of these documents, we build the reference answers according to accounting rules. NumTrace then gives each claim three separate verdicts: value, binding and support. By retaining separate value and binding verdicts, NumTrace detects right number, wrong account (RNWA) errors: a claim has an RNWA error when it passes the value check but fails the binding check. The RNWA rate quantifies the gap between value-only and joint value-and-binding pass rates. Finally, we audit three agents, Claude Opus 5.5, GPT-6 Astra and DeepSeek-V4.1-Flash. RNWA errors make up 67.5-81.8% of each agent's failing claims. In particular, on 13F co-filing group questions, about 91% of claims pass the value check, but fewer than half pass the binding check.",
+      "no": 7,
+      "category": "AI+金融",
+      "difficulty": "★★★",
+      "authors_short": "Tianlei Zhu; Matt White; Xue Liu et al.",
+      "tldr": "NumTrace：不只查「数字对不对」，还查「这个数字有没有挂在正确的科目、主体、期间上」，专门抓「数对账错」（RNWA）这类最危险的金融幻觉。",
+      "why_read": "金融 agent 最典型的错误不是算错，而是抓对了一个不相干的数。你的估值模型最怕的正是这种错。",
+      "note_problem": "一个数字可能与财报里的某个数完全一致，但主体、概念、期间、单位或口径错了；只对照参考答案只能判错，说不清错在哪。",
+      "note_method": "构建覆盖 540 道题、2163 份 SEC EDGAR 文档的基准，在冻结快照上按会计规则制作参考答案；对每条数值断言给出三个独立判定——value（数值）、binding（绑定对象）、support（证据支撑），并用「数值通过但绑定不通过」定义 RNWA 错误。",
+      "note_results": "审计 Claude Opus 5.5、GPT-6 Astra、DeepSeek-V4.1-Flash 三个 agent，RNWA 错误占各自失败断言的 67.5%-81.8%；在 13F 共同持股问题上，约 91% 的断言通过数值检查，但不到一半通过绑定检查。",
+      "note_importance": "把「数值正确」拆成数值 / 绑定 / 支撑三层，为金融 agent 的审计提供了一个可复用的判定框架。",
+      "note_for_me": "可以直接搬进你的流水线：给模型输出的每个数字加一道绑定校验——必须同时给出 (ticker, 科目, 期间, 单位)，否则不认。",
+      "terms": [
+        {
+          "en": "RNWA",
+          "zh": "数对账错",
+          "explain": "数值本身正确，但绑定到了错误的科目、主体或期间"
+        },
+        {
+          "en": "Binding",
+          "zh": "绑定判定",
+          "explain": "检查一个数字是否指向正确的实体与会计科目"
+        },
+        {
+          "en": "Provenance",
+          "zh": "溯源",
+          "explain": "追查结论所依据的原始文档位置与口径"
+        }
+      ],
+      "plan_30": "读摘要 + 三个 verdict 的定义，先分清 RNWA 与普通算错的差别。",
+      "plan_2h": "读基准构造与 13F 案例分析，试着给你自己的提取流程画一张「数值—绑定—支撑」三元校验表。"
+    },
+    {
+      "arxiv": "2610.37033v1",
+      "title": "p-DCIM: A 28nm Probabilistic SRAM DCIM based Ising Machine for Near-Memory Context Selection in LLM-RAG Pipeline",
+      "link": "https://arxiv.org/abs/2610.37033",
+      "pdf": "https://arxiv.org/pdf/2610.37033",
+      "published": "2026-10-27",
+      "authors": [
+        "Madhav Vadlamani",
+        "Rahul Singh",
+        "Yuyao Kong",
+        "Haomei Liu",
+        "Zheng Zhang",
+        "Shimeng Yu"
+      ],
+      "abstract": "We present a fabricated SRAM DCIM Ising machine that performs set-level context selection for large language model (LLM) with retrieval-augmented generation (RAG). In RAG, the evidence-selection stage is increasingly delegated to repeated language-model reranking, which adds substantial energy to the inference pipeline. We reformulate evidence selection as a quadratic unconstrained binary optimization (QUBO) problem and solve it on a dual-mode digital compute-in-memory (DCIM) macro: the same multiply-and-accumulate datapath computes the embedding-similarity scores that populate the QUBO coefficients and evaluates the per-spin Hamiltonian differences that drive the anneal. The annealing temperature is set by a digital plane-count control along with the SRAM pseudo-read random bit flips, giving graded cooling entirely from on-chip digital configuration. The macro is taped-out in a 28 nm process [0.16 mm2, 0.41 mW] and is proposed to be integrated as part of the logic base-die in hybrid high-bandwidth memory (HBM) and high-bandwidth flash (HBF) stacks in a GPU package, where only the selected passage identifiers return to the host. Replacing the language-model selection pass with the near-memory Ising solver yields a macro normalized selection-energy estimate more than six orders of magnitude lower than the LLM-based baseline and reduces the evaluated total energy per query by 67%, while maintaining comparable token-level F1 on the evaluated examples.",
+      "no": 8,
+      "category": "AI 芯片算力",
+      "difficulty": "★★★★",
+      "authors_short": "Madhav Vadlamani; Rahul Singh; Yuyao Kong et al.",
+      "tldr": "一颗 28nm 的 SRAM 存算一体伊辛机：把 RAG 的「选哪几段证据」化成 QUBO 优化问题，在近存端直接求解，评估的每 query 总能耗降低 67%。",
+      "why_read": "这是「近存计算 + 专用加速」的真实流片案例，也是 HBM/HBF 基片上做存内计算的一条具体路线——看芯片公司讲故事时很有用。",
+      "note_problem": "RAG 的证据选择阶段越来越依赖反复的语言模型重排，这部分能耗在推理链路里占比越来越重。",
+      "note_method": "把证据选择重构为 QUBO 问题，用双模数字存算一体宏求解：同一套乘加阵列既计算 embedding 相似度以填充 QUBO 系数，又评估每个 spin 的哈密顿量差以驱动退火；退火温度由片上数字配置（平面计数 + SRAM 伪读随机翻转）控制；拟集成进 HBM/HBF 堆叠的逻辑基片，只把选中段落的 ID 回传主机。",
+      "note_results": "28nm 流片，宏面积 0.16 mm²、功耗 0.41 mW；归一化后的选择能耗比 LLM 基线低 6 个数量级以上；评估的每 query 总能耗降低 67%，token 级 F1 与基线相当。",
+      "note_importance": "论证了「把一部分推理下沉到存储旁边」在能效上可以是数量级收益，而不是几个百分点。",
+      "note_for_me": "这条线决定未来 AI 芯片的价值分配：算力不再稀缺，带宽与近存能力才稀缺。评估芯片公司时看它有没有「存内/近存」的真流片，而不是 PPT。",
+      "terms": [
+        {
+          "en": "Compute-in-Memory",
+          "zh": "存算一体",
+          "explain": "在存储阵列内部直接完成乘加运算，省掉数据搬运"
+        },
+        {
+          "en": "Ising Machine",
+          "zh": "伊辛机",
+          "explain": "用物理退火求解组合优化问题的专用硬件"
+        },
+        {
+          "en": "QUBO",
+          "zh": "二次无约束二值优化",
+          "explain": "变量取 0/1、目标为二次型的优化形式，可映射组合优化"
+        }
+      ],
+      "plan_30": "读摘要 + 系统框图，抓住「同一套乘加阵列既打分又退火」这个设计点。",
+      "plan_2h": "读 QUBO 建模与能效对比表，注意 6 个数量级指的是「归一化选择能耗」而非整机功耗。"
+    },
+    {
+      "arxiv": "2106.09685v2",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "link": "https://arxiv.org/abs/2106.09685",
+      "pdf": "https://arxiv.org/pdf/2106.09685",
+      "published": "2021-06-17",
+      "authors": [
+        "Edward J. Hu",
+        "Yelong Shen",
+        "Phillip Wallis",
+        "Zeyuan Allen-Zhu",
+        "Yuanzhi Li",
+        "Shean Wang",
+        "Lu Wang",
+        "Weizhu Chen"
+      ],
+      "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA.",
+      "no": 9,
+      "category": "经典必读",
+      "difficulty": "★★",
+      "authors_short": "Edward J. Hu; Yelong Shen; Phillip Wallis et al.",
+      "tldr": "LoRA：冻结原模型权重，只在每层注入一对低秩分解矩阵，可训练参数少 1 万倍、显存少 3 倍，效果不输全量微调且推理零额外延迟。",
+      "why_read": "这是「小团队也能改大模型」的技术前提，也是你估算「微调一个金融子任务要多少算力」的基本公式。",
+      "note_problem": "模型越大全量微调越不可行：以 GPT-3 175B 为例，每个下游任务都要部署一份独立的 175B 参数副本，成本高到不可接受。",
+      "note_method": "冻结预训练权重，在 Transformer 每一层注入可训练的低秩分解矩阵，大幅减少可训练参数量；并实证研究了语言模型适配中的「秩亏」现象，解释 LoRA 为何有效。",
+      "note_results": "相比用 Adam 全量微调的 GPT-3 175B，可训练参数减少 1 万倍、GPU 显存需求减少 3 倍；在 RoBERTa、DeBERTa、GPT-2、GPT-3 上质量持平或更好，训练吞吐更高，且不像 adapter 那样增加推理延迟。",
+      "note_importance": "把「适配」从重资产变成轻资产：一个基座 + 多个几十 MB 的适配器，直接催生了开源微调生态。",
+      "note_for_me": "以后做金融任务微调先算一笔账：LoRA 让 7B 级模型在单卡上可训，这正是「小团队做垂直模型」的经济性来源。",
+      "terms": [
+        {
+          "en": "Low-Rank Adaptation",
+          "zh": "低秩适配",
+          "explain": "用两个小矩阵相乘（秩 r 远小于维度）近似权重更新量"
+        },
+        {
+          "en": "Rank",
+          "zh": "秩",
+          "explain": "低秩矩阵的中间维度 r，越大容量越强、参数越多"
+        },
+        {
+          "en": "Adapter",
+          "zh": "适配器",
+          "explain": "插入模型层间的额外小模块，会在推理时增加串行延迟"
+        }
+      ],
+      "plan_30": "读摘要 + 图 1（低秩矩阵怎么插进注意力层），记住 r 与 α 两个超参的含义。",
+      "plan_2h": "读 §4 的 GPT-3 实验与 §5 的秩—效果分析，动手算一下 r=4 时新增参数量是多少。"
+    },
+    {
+      "arxiv": "2610.40578v1",
+      "title": "VeriCUA: Verification as Agentic Exploration for Computer-Using Agents",
+      "link": "https://arxiv.org/abs/2610.40578",
+      "pdf": "https://arxiv.org/pdf/2610.40578",
+      "published": "2026-10-29",
+      "authors": [
+        "Qiushi Sun",
+        "Da Yu",
+        "Alexander Knop",
+        "Amer Sinha",
+        "Lingpeng Kong",
+        "Ben Kao",
+        "Ravi Kumar",
+        "Pritish Kamath"
+      ],
+      "abstract": "Building and scaling computer-using agents (CUAs) across desktop, mobile, and web environments requires reliable task-completion verification for data curation, evaluation, and reinforcement learning. Typical automated approaches prompt vision-language models (VLMs) to judge trajectories or generate programs to inspect application state. However, both rely on partial views of complex digital environments. VLM judges are restricted to supplied observations, while generated programs depend on accessible state. These views can omit decisive evidence or leave completion judgments unsupported. Tailoring separate verifiers to different platforms and access settings adds further engineering cost. We present VeriCUA, a platform-agnostic framework for verification through agentic exploration. It treats verification as dynamic evidence gathering and assessment within a shared procedure for online and offline settings across platforms and observation modalities. After inspecting the available context to construct a task rubric, the verifier selects GUI or code checks for unresolved requirements and combines their findings under explicit evidence rules. Experiments show improved agreement with reference labels over the compared baselines across these settings, with the largest offline gains on hard cases and stronger rejection of false completion claims online. Further analyses connect these gains to complementary evidence and test-time exploration.",
+      "no": 10,
+      "category": "Agent 前沿",
+      "difficulty": "★★★",
+      "authors_short": "Qiushi Sun; Da Yu; Alexander Knop et al.",
+      "tldr": "要判断「电脑操作 agent 到底把任务做完没有」，靠 VLM 看截图打分或生成脚本查状态都有盲区；VeriCUA 让验证器自己探索环境、按 rubric 逐条取证。",
+      "why_read": "Agent 的训练数据、评测与 RL 奖励全都依赖「验证」，这篇把验证本身做成了一种可迁移的 agent 能力。",
+      "note_problem": "现有自动验证两条路都有盲区：VLM 裁判只能看被提供的观测，生成的检查程序只能访问可及状态；两者都可能漏掉决定性证据，而为不同平台定制验证器的工程成本又很高。",
+      "note_method": "平台无关的验证框架：先读可用上下文构造任务 rubric，再对尚未满足的要求选择 GUI 检查或代码检查，按显式证据规则合并结论；在线与离线、跨平台、跨观测模态共用同一套流程。",
+      "note_results": "在多种设置下与参考标签的一致率优于对比基线；离线难例提升最大，在线对「假称完成」的拒绝更强；进一步分析把增益归因于互补证据与测试时探索。",
+      "note_importance": "把验证从「打分」变成「取证」，是 agentic RL 与训练数据自举的基础设施。",
+      "note_for_me": "你做自动化投研流水线时，验收环节可以照这个思路改造：每个交付物配一张 rubric + 可执行检查（脚本或界面核对），而不是让另一个模型「看着像不像」。",
+      "terms": [
+        {
+          "en": "Verifier",
+          "zh": "验证器",
+          "explain": "判定任务是否真正完成、并给出证据的组件"
+        },
+        {
+          "en": "Rubric",
+          "zh": "评分细则",
+          "explain": "把任务完成标准拆成可逐条核对的条目"
+        },
+        {
+          "en": "Test-time Exploration",
+          "zh": "测试时探索",
+          "explain": "推理阶段主动多做几步操作去获取缺失的证据"
+        }
+      ],
+      "plan_30": "读摘要 + 框架流程图（rubric → 选择检查方式 → 合并证据）。",
+      "plan_2h": "读在线/离线两组实验与错误分析，注意「假称完成」（false completion）是怎么被识别出来的。"
+    }
+  ]
+}
