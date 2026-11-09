@@ -1,1 +1,1 @@
-window.WEEK_MANIFEST = {"weeks": [{"week": "2026W45", "title": "记忆、验证与显存墙：Agent 时代的三个硬约束", "date": "2026-11-02", "count": 10}, {"week": "2026W44", "title": "从 Transformer 到 Agent：十篇打好地基的论文", "date": "2026-10-29", "count": 10}]};
+window.WEEK_MANIFEST = {"weeks": [{"week": "2026W46", "title": "检索、门槛与自证：让模型的研究产出可信", "date": "2026-11-09", "count": 10}, {"week": "2026W45", "title": "记忆、验证与显存墙：Agent 时代的三个硬约束", "date": "2026-11-02", "count": 10}, {"week": "2026W44", "title": "从 Transformer 到 Agent：十篇打好地基的论文", "date": "2026-10-29", "count": 10}]};
